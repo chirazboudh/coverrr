@@ -112,32 +112,7 @@ app.get('/shares/:id', (req, res) => {
   if (!row) return res.sendStatus(404);
   res.json(JSON.parse(row.data));
 });
-app.post('/shares/:id/register', (req, res) => {
-  const { id } = req.params;
-  const { label } = req.body;
 
-  if (!label || !label.trim()) {
-    return res.status(400).json({ error: 'Nom du téléphone obligatoire' });
-  }
-
-  const share = db.prepare(
-    'SELECT * FROM shares WHERE id = ?'
-  ).get(id);
-
-  if (!share) {
-    return res.status(404).json({ error: 'Partage introuvable' });
-  }
-
-  if (share.label && share.label.trim() !== '') {
-    return res.status(400).json({ error: 'Partage déjà utilisé' });
-  }
-
-  db.prepare(
-    'UPDATE shares SET label = ?, joined_at = ? WHERE id = ?'
-  ).run(label.trim(), Date.now(), id);
-
-  res.json({ success: true });
-});
 // Test rapide : http://localhost:3000/
 app.get('/', (_req, res) => res.send('Pool server OK'));
 
