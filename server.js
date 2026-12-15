@@ -6,7 +6,12 @@ const Database = require('better-sqlite3');
 const PORT = process.env.PORT || 3000;
 
 // ---------- Base de données ----------
-const db = new Database(process.env.DB_PATH || 'shares.db');
+const fs = require('fs');
+const path = require('path');
+
+const dbPath = process.env.DB_PATH || 'shares.db';
+fs.mkdirSync(path.dirname(path.resolve(dbPath)), { recursive: true });
+const db = new Database(dbPath);
 db.exec(`
   CREATE TABLE IF NOT EXISTS shares (
     id          TEXT PRIMARY KEY,
